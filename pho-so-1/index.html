@@ -233,10 +233,13 @@ html.sheet-open{overflow:hidden}
 .th-so1 .card,.th-so1 .pick__img{border-radius:10px}
 /* DAILY — late-night zine */
 .th-daily .hero h1{font-size:clamp(4.4rem,18vw,16rem);letter-spacing:-.07em;line-height:.8}
-.th-daily .ticker{position:absolute;z-index:2;left:0;right:0;top:96px;overflow:hidden;white-space:nowrap;font:800 clamp(1rem,2.4vw,1.5rem)/1 var(--fh);color:#fff;opacity:.95}
+.th-daily .ticker{position:absolute;z-index:3;left:0;right:0;bottom:0;background:var(--primary);padding:14px 0;overflow:hidden;white-space:nowrap;font:800 clamp(1rem,2.4vw,1.5rem)/1 var(--fh);color:#fff;opacity:.95}
 .th-daily .ticker span{display:inline-block;padding-left:100%;animation:tick 26s linear infinite}
 @keyframes tick{to{transform:translateX(-100%)}}
 .th-daily .card{border-radius:18px;transform:rotate(0)}.th-daily .cards .card:nth-child(3n+1):hover{transform:translateY(-4px) rotate(-1deg)}
+
+.th-daily .hero__copy{bottom:calc(clamp(36px,8vh,90px) + 40px)}.th-daily .scroll-cue{bottom:80px}
+@media(max-width:640px){.hdr .btn--call span{display:none}.hdr .btn--call{padding:12px}.brand{font-size:1.1rem}.brand .wm{white-space:nowrap}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Pho So 1", "image": ["https://toodooacademy.github.io/pho-demos/pho-so-1/img/d/hero-1600.webp"], "url": "https://toodooacademy.github.io/pho-demos/pho-so-1/", "telephone": "+13103297365", "servesCuisine": "Vietnamese", "address": {"@type": "PostalAddress", "streetAddress": "1749 W Redondo Beach Blvd", "addressLocality": "Gardena", "addressRegion": "CA", "postalCode": "90247", "addressCountry": "US"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "21:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "09:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "09:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "09:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "09:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "22:00"}], "hasMenu": "https://toodooacademy.github.io/pho-demos/pho-so-1/#menu", "hasMap": "https://www.google.com/maps/dir/?api=1&destination=1749%20W%20Redondo%20Beach%20Blvd%2C%20Gardena%2C%20CA%2090247", "email": "khanuttran@yahoo.com", "sameAs": ["https://www.facebook.com/phoso1gardena", "https://www.instagram.com/phoso1_gardena"]}</script>
 </head><body class="th-so1">
@@ -319,7 +322,9 @@ function $(s,r){return (r||document).querySelector(s);} function $$(s,r){return 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 // ---------- settings overrides
 $$('[data-s]').forEach(function(el){var k=el.getAttribute('data-s');if(S[k])el.textContent=S[k];});
-$$('[data-tel]').forEach(function(el){if(S.tel)el.setAttribute('href','tel:'+S.tel);});
+$('[data-tel]').forEach(function(el){if(S.tel)el.setAttribute('href','tel:'+S.tel);});
+$('[data-order]').forEach(function(el){var o=S.order&&S.order[0];if(o&&o.url){el.setAttribute('href',o.url);el.setAttribute('target','_blank');var t=el.querySelector('.ol');if(t)t.textContent=o.label||'Order online';}});
+window.addEventListener('storage',function(ev){if(ev.key===KEY)location.reload();});
 // ---------- promo
 if(PROMO&&PROMO.on&&PROMO.text){var pb=$('#promo');if(pb){pb.hidden=false;$('.promo__t',pb).textContent=PROMO.text;}}
 // ---------- hours / open now
@@ -329,6 +334,7 @@ function fmt(m){m=m%1440;var h=Math.floor(m/60),mm=m%60,ap=h>=12?'PM':'AM';h=h%1
 function status(){var n=now();
   var hol=HOL.filter(function(h){return h.date===n.iso;})[0];
   if(hol)return {open:false,label:'Closed today',detail:hol.note||'Holiday closure',day:n.d};
+  if(O.tempClosed)return {open:false,label:'Temporarily closed',detail:O.tempClosedNote||'Please call for updates',day:n.d};
   var t=HOURS[n.d],y=HOURS[(n.d+6)%7];
   if(t&&n.m>=t[0]&&n.m<t[1])return {open:true,left:t[1]-n.m,until:t[1],day:n.d};
   if(y&&y[1]>1440&&n.m<y[1]-1440)return {open:true,left:y[1]-1440-n.m,until:y[1],day:n.d};
