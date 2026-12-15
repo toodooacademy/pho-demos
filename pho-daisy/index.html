@@ -323,7 +323,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 // ---------- settings overrides
 $$('[data-s]').forEach(function(el){var k=el.getAttribute('data-s');if(S[k])el.textContent=S[k];});
 $('[data-tel]').forEach(function(el){if(S.tel)el.setAttribute('href','tel:'+S.tel);});
-$('[data-order]').forEach(function(el){var o=S.order&&S.order[0];if(o&&o.url){el.setAttribute('href',o.url);el.setAttribute('target','_blank');var t=el.querySelector('.ol');if(t)t.textContent=o.label||'Order online';}});
+$$('[data-order]').forEach(function(el){var o=S.order&&S.order[0];if(o&&o.url){el.setAttribute('href',o.url);el.setAttribute('target','_blank');var t=el.querySelector('.ol');if(t)t.textContent=o.label||'Order online';}});
 window.addEventListener('storage',function(ev){if(ev.key===KEY)location.reload();});
 // ---------- promo
 if(PROMO&&PROMO.on&&PROMO.text){var pb=$('#promo');if(pb){pb.hidden=false;$('.promo__t',pb).textContent=PROMO.text;}}
