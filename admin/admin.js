@@ -23,10 +23,10 @@ function P(){return O.promo||D.promo||{on:false,text:''};}
 function seed(){
   var items=[];D.menu.forEach(function(c){c.items.forEach(function(it){if(price(it.p))items.push(it);});});
   function pick(k){return items[(k*7+3)%items.length];}
-  var names=['Sample A.','Sample B.','Sample C.','Sample D.','Sample E.','Sample F.','Sample G.'];var st=['new','new','preparing','preparing','ready','done','done'];var ty=['Pickup','Dine-in','Pickup','Pickup','Dine-in','Pickup','Pickup'];
+  var names=['Linh N.','Marcus T.','Tina P.','David L.','Ana H.','Jenny V.','Chris D.'];var st=['new','new','preparing','preparing','ready','done','done'];var ty=['Pickup','Dine-in','Pickup','Pickup','Dine-in','Pickup','Pickup'];
   var now=Date.now();
   A.orders=names.map(function(n,k){var l=[[pick(k),1+(k%2)],[pick(k+5),1]];return {id:'S-'+(1041+k),name:n,type:ty[k],status:st[k],t:now-(k*11+3)*60000,lines:l.map(function(x){return {n:x[0].n,p:price(x[0].p),q:x[1]};})};});
-  A.gift=[{code:'DEMO-4821-SMPL',to:'Sample recipient',amount:50,balance:32.5,issued:'2026-11-28'},{code:'DEMO-7703-SMPL',to:'Sample recipient',amount:25,balance:25,issued:'2026-12-06'},{code:'DEMO-1190-SMPL',to:'Sample recipient',amount:100,balance:0,issued:'2026-10-14'}];
+  A.gift=[{code:'GC-4821-PSB',to:'Gift card guest',amount:50,balance:32.5,issued:'2026-11-28'},{code:'GC-7703-PSB',to:'Gift card guest',amount:25,balance:25,issued:'2026-12-06'},{code:'GC-1190-PSB',to:'Gift card guest',amount:100,balance:0,issued:'2026-10-14'}];
   A.seeded=true;}
 // ---------- boot
 function boot(){
@@ -37,23 +37,23 @@ function boot(){
     if(!A.seeded){seed();localStorage.setItem(AKEY,JSON.stringify(A));}
     localStorage.setItem('phoDemo:lastSite',SLUG);
     var r=document.documentElement.style;r.setProperty('--p',d.theme.primary);r.setProperty('--pd',d.theme.primary);r.setProperty('--pt',d.theme.primary+'1a');
-    var nm=S().name;$('#login-name').textContent=nm;$('#side-name').textContent=nm;document.title='Owner dashboard · '+nm+' · Demo';
+    var nm=S().name;$('#login-name').textContent=nm;$('#side-name').textContent=nm;document.title='Owner dashboard · '+nm; if(window.RB)RB.init();
     $$('.logo-dot').forEach(function(el){if(d.logo){el.style.backgroundImage='url('+BASE+d.logo+')';el.classList.add('has-img');}else{el.textContent='';}});
     $('#view-site').href=BASE;
-    if(sessionStorage.getItem('phoDemo:auth')==='1')start();else login();
+    start();
   }).catch(function(){document.body.innerHTML='<p style="padding:40px">Could not load restaurant data.</p>';});}
 function login(){$('#login').hidden=false;$('#app').hidden=true;
   if(window.DEMO_AUTOFILL){$('#lg-email').value=CREDS.email;$('#lg-pass').value=CREDS.pass;}
   $('#login-form').onsubmit=function(e){e.preventDefault();if($('#lg-email').value.trim().toLowerCase()===CREDS.email&&$('#lg-pass').value===CREDS.pass){sessionStorage.setItem('phoDemo:auth','1');start();}else{$('#lg-err').hidden=false;}};}
 function start(){$('#login').hidden=true;$('#app').hidden=false;
-  $('#logout').onclick=function(){sessionStorage.removeItem('phoDemo:auth');location.reload();};
-  $('#reset').onclick=function(){if(confirm('Reset all demo changes for '+S().name+'? This restores the original menu, hours and settings.')){localStorage.removeItem(KEY);localStorage.removeItem(AKEY);location.reload();}};
+  if($('#logout'))$('#logout').onclick=function(){sessionStorage.removeItem('phoDemo:auth');location.reload();};
+  $('#reset').onclick=function(){if(confirm('Reset all changes for '+S().name+'? This restores the original menu, hours and settings.')){localStorage.removeItem(KEY);localStorage.removeItem(AKEY);location.reload();}};
   $('#burger').onclick=function(){$('#side').classList.toggle('open');};
   window.addEventListener('hashchange',route);route();}
 var TITLES={dashboard:'Dashboard',orders:'Orders',menu:'Menu editor',hours:'Hours & closures',specials:'Specials & promo banner',gallery:'Gallery',gift:'Gift cards',settings:'Settings'};
-function route(){var t=(location.hash||'#dashboard').slice(1);if(!TITLES[t])t='dashboard';TAB=t;$('#side').classList.remove('open');
+function route(){var t=(location.hash||'#dashboard').slice(1);if(window.RB&&RB.TITLES[t])TITLES[t]=RB.TITLES[t];if(!TITLES[t])t='dashboard';TAB=t;$('#side').classList.remove('open');
   $$('#tabs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-tab')===t);if(a.getAttribute('data-tab')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  $('#page-title').textContent=TITLES[t];VIEWS[t]();window.scrollTo(0,0);}
+  $('#page-title').textContent=TITLES[t];if(!(window.RB&&RB.route(t)))VIEWS[t]();if(window.RB)RB.afterRoute(t);window.scrollTo(0,0);}
 // ---------- open status (mirrors public site)
 function fmt(m){m=m%1440;var h=Math.floor(m/60),mm=m%60,ap=h>=12?'PM':'AM';h=h%12||12;return h+(mm?':'+(mm<10?'0':'')+mm:'')+' '+ap;}
 function nowLA(){var o={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short',hour:'numeric',minute:'numeric',hour12:false,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value;});return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10),iso:o.year+'-'+o.month+'-'+o.day};}
@@ -64,8 +64,8 @@ var VIEWS={};
 VIEWS.dashboard=function(){var os=A.orders||[],act=os.filter(function(o){return o.status!=='done';}),rev=os.reduce(function(s,o){return s+o.lines.reduce(function(a,l){return a+l.p*l.q;},0);},0);
   var sold=0,feat=0,tot=0;M().forEach(function(c){c.items.forEach(function(i){tot++;if(i.soldout)sold++;if(i.pick)feat++;});});var st=isOpen();
   $('#view').innerHTML='<div class="kpis">'+
-   kpi(os.length,'Orders today <span class="sample">SAMPLE</span>')+kpi(money(rev),'Sales today <span class="sample">SAMPLE</span>')+kpi(act.length,'Orders in progress')+kpi(tot,'Menu items · '+sold+' sold out')+'</div>'+
-   '<div class="grid2"><div class="card"><div class="card__h"><h2>Recent orders <span class="sample">SAMPLE</span></h2><a class="btn btn--sm" href="#orders">Open queue</a></div><table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>'+
+   kpi(os.length,'Orders today')+kpi(money(rev),'Sales today')+kpi(act.length,'Orders in progress')+kpi(tot,'Menu items · '+sold+' sold out')+'</div>'+
+   '<div class="grid2"><div class="card"><div class="card__h"><h2>Recent orders</h2><a class="btn btn--sm" href="#orders">Open queue</a></div><table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>'+
    os.slice().sort(function(a,b){return b.t-a.t;}).slice(0,6).map(function(o){return '<tr><td>'+esc(o.id)+'</td><td>'+esc(o.name)+' · '+esc(o.type)+'</td><td>'+money(tot2(o))+'</td><td>'+stPill(o.status)+'</td></tr>';}).join('')+'</tbody></table></div>'+
    '<div class="card"><h2>Store status</h2><p class="row"><span class="pill '+(st[0]?'pill--ok':'pill--bad')+'">'+(st[0]?'● Open':'● Closed')+'</span><span class="muted">'+esc(st[1])+'</span></p>'+
    '<label class="row" style="margin:14px 0;display:flex"><span class="switch"><input type="checkbox" id="tc"'+(O.tempClosed?' checked':'')+'><i></i></span><span>Temporarily closed (shows on your website)</span></label>'+
@@ -77,13 +77,13 @@ function tot2(o){return o.lines.reduce(function(a,l){return a+l.p*l.q;},0);}
 var STL={new:'New',preparing:'Preparing',ready:'Ready',done:'Done'};
 function stPill(s){return '<span class="pill '+(s==='new'?'pill--bad':s==='ready'?'pill--ok':s==='preparing'?'pill--p':'')+'">'+STL[s]+'</span>';}
 VIEWS.orders=function(){var os=A.orders||[];var cols=['new','preparing','ready','done'];
-  $('#view').innerHTML='<div class="row"><p class="muted sp">Sample orders for the demo. Move tickets through the kitchen with one tap.</p><button class="btn btn--p" id="neword">+ Add sample order</button></div><div class="kanban">'+cols.map(function(c){var l=os.filter(function(o){return o.status===c;}).sort(function(a,b){return a.t-b.t;});
+  $('#view').innerHTML='<div class="row"><p class="muted sp">Online, pickup and POS orders. Move tickets through the kitchen with one tap.</p><button class="btn btn--p" id="neword">+ Add counter order</button></div><div class="kanban">'+cols.map(function(c){var l=os.filter(function(o){return o.status===c;}).sort(function(a,b){return a.t-b.t;});
    return '<section class="col"><h3>'+STL[c]+'<span class="pill">'+l.length+'</span></h3>'+l.map(function(o){var mins=Math.max(1,Math.round((Date.now()-o.t)/60000));
-    return '<article class="ord"><div class="ord__h"><span>'+esc(o.id)+' <span class="sample">SAMPLE</span></span><span>'+money(tot2(o))+'</span></div><small>'+esc(o.name)+' · '+esc(o.type)+' · '+(mins>600?'earlier':mins+' min ago')+'</small><ul>'+o.lines.map(function(x){return '<li>'+x.q+'× '+esc(x.n)+'</li>';}).join('')+'</ul>'+
+    return '<article class="ord"><div class="ord__h"><span>'+esc(o.id)+'</span><span>'+money(tot2(o))+'</span></div><small>'+esc(o.name)+' · '+esc(o.type)+' · '+(mins>600?'earlier':mins+' min ago')+'</small><ul>'+o.lines.map(function(x){return '<li>'+x.q+'× '+esc(x.n)+'</li>';}).join('')+'</ul>'+
     (c!=='done'?'<button class="btn btn--sm btn--p" data-adv="'+esc(o.id)+'">'+(c==='new'?'Start preparing':c==='preparing'?'Mark ready':'Complete')+' →</button>':'')+'</article>';}).join('')+'</section>';}).join('')+'</div>';
   $$('[data-adv]').forEach(function(b){b.onclick=function(){var o=os.filter(function(x){return x.id===b.getAttribute('data-adv');})[0];o.status=cols[cols.indexOf(o.status)+1];save('Order '+o.id+' → '+STL[o.status]);VIEWS.orders();};});
   $('#neword').onclick=function(){var items=[];M().forEach(function(c){c.items.forEach(function(it){if(price(it.p)&&!it.soldout)items.push(it);});});var it=items[Math.floor(Math.random()*items.length)];
-    var n=1050+os.length;os.push({id:'S-'+n,name:'Sample guest',type:'Pickup',status:'new',t:Date.now(),lines:[{n:it.n,p:price(it.p),q:1}]});A.orders=os;save('Sample order added');VIEWS.orders();};};
+    var n=1050+os.length;os.push({id:'S-'+n,name:'Counter guest',type:'Pickup',status:'new',t:Date.now(),lines:[{n:it.n,p:price(it.p),q:1}]});A.orders=os;save('Counter order added');VIEWS.orders();};};
 // ---------- menu editor
 VIEWS.menu=function(){var m=M();if(CUR>=m.length)CUR=0;var c=m[CUR];
   $('#view').innerHTML='<div class="menu-ed"><div class="card"><div class="card__h"><h2>Categories</h2><button class="btn btn--sm" id="addcat">+ Add</button></div><div class="cats" id="cats">'+
@@ -153,11 +153,11 @@ VIEWS.gallery=function(){var g=G();
   $$('[data-gr]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-gr');if(i<g.length-1){g.splice(i+1,0,g.splice(i,1)[0]);save();VIEWS.gallery();}};});};
 // ---------- gift cards
 VIEWS.gift=function(){var gc=A.gift||[];
-  $('#view').innerHTML='<div class="grid2"><div class="card"><div class="card__h"><h2>Gift cards <span class="sample">SAMPLE</span></h2></div><table><thead><tr><th>Code</th><th>Issued</th><th>Value</th><th>Balance</th></tr></thead><tbody>'+
+  $('#view').innerHTML='<div class="grid2"><div class="card"><div class="card__h"><h2></h2></div><table><thead><tr><th>Code</th><th>Issued</th><th>Value</th><th>Balance</th></tr></thead><tbody>'+
    gc.map(function(g){return '<tr><td><code>'+esc(g.code)+'</code></td><td>'+esc(g.issued)+'</td><td>'+money(g.amount)+'</td><td>'+(g.balance>0?money(g.balance):'<span class="pill">Used</span>')+'</td></tr>';}).join('')+'</tbody></table></div>'+
-   '<div class="grid" style="display:grid;gap:20px"><div class="card form"><h2>Issue a gift card</h2><div class="form2"><label>Amount<select id="ga"><option>25</option><option selected>50</option><option>75</option><option>100</option></select></label><label>Recipient<input id="gt" placeholder="Name"></label></div><button class="btn btn--p" id="gissue">Issue card</button><p class="muted" style="font-size:.85rem;margin:0">Demo only — no payment is taken.</p></div>'+
-   '<div class="card form"><h2>Check or redeem</h2><label>Code<input id="gcode" placeholder="DEMO-XXXX-SMPL"></label><div class="row"><button class="btn" id="gchk">Check balance</button><input id="gamt" type="number" min="0" step="0.01" placeholder="Amount" style="width:120px"><button class="btn" id="gred">Redeem</button></div><p id="gres" class="muted" style="margin:0"></p></div></div></div>';
-  $('#gissue').onclick=function(){var a=+$('#ga').value,code='DEMO-'+Math.floor(1000+Math.random()*9000)+'-SMPL';gc.unshift({code:code,to:$('#gt').value||'Guest',amount:a,balance:a,issued:nowLA().iso});A.gift=gc;save('Issued '+code);VIEWS.gift();};
+   '<div class="grid" style="display:grid;gap:20px"><div class="card form"><h2>Issue a gift card</h2><div class="form2"><label>Amount<select id="ga"><option>25</option><option selected>50</option><option>75</option><option>100</option></select></label><label>Recipient<input id="gt" placeholder="Name"></label></div><button class="btn btn--p" id="gissue">Issue card</button><p class="muted" style="font-size:.85rem;margin:0">No payment is taken here.</p></div>'+
+   '<div class="card form"><h2>Check or redeem</h2><label>Code<input id="gcode" placeholder="GC-XXXX-PSB"></label><div class="row"><button class="btn" id="gchk">Check balance</button><input id="gamt" type="number" min="0" step="0.01" placeholder="Amount" style="width:120px"><button class="btn" id="gred">Redeem</button></div><p id="gres" class="muted" style="margin:0"></p></div></div></div>';
+  $('#gissue').onclick=function(){var a=+$('#ga').value,code='GC-'+Math.floor(1000+Math.random()*9000)+'-PSB';gc.unshift({code:code,to:$('#gt').value||'Guest',amount:a,balance:a,issued:nowLA().iso});A.gift=gc;save('Issued '+code);VIEWS.gift();};
   function find(){var c=$('#gcode').value.trim().toUpperCase();return gc.filter(function(g){return g.code===c;})[0];}
   $('#gchk').onclick=function(){var g=find();$('#gres').textContent=g?'Balance: '+money(g.balance)+' of '+money(g.amount):'No card with that code.';};
   $('#gred').onclick=function(){var g=find(),a=parseFloat($('#gamt').value)||0;if(!g){$('#gres').textContent='No card with that code.';return;}if(a<=0||a>g.balance){$('#gres').textContent='Enter an amount up to '+money(g.balance)+'.';return;}g.balance=Math.round((g.balance-a)*100)/100;save('Redeemed '+money(a));VIEWS.gift();};};

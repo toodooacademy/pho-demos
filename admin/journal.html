@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dish journal</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbfbfd;color:#1d1d1f;font-family:Inter,system-ui,sans-serif;line-height:1.6}
+a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid #ececf0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}.brand img{height:36px;width:auto;border-radius:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid #e3e3e8;background:#fff;font-weight:600;text-decoration:none;font-size:14px}
+.btn.p{background:var(--p,#c0261a);border-color:var(--p,#c0261a);color:#fff}
+.hero{max-width:1100px;margin:0 auto;padding:28px 20px 0;display:grid;gap:28px}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr 1fr;align-items:center;padding-top:48px}}
+.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--p,#c0261a)}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-.02em;margin:10px 0 8px}
+.sub{font-size:18px;color:#6e6e73;margin:0 0 14px}
+.price{display:inline-block;font-weight:700;background:#fff;border:1px solid #ececf0;border-radius:999px;padding:6px 14px}
+.intro{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,2.4vw,26px);line-height:1.45;margin:22px 0 0}
+main{max-width:760px;margin:0 auto;padding:40px 20px 20px}
+section{margin:0 0 34px}section h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:28px;margin:0 0 8px}section p{margin:0;font-size:17px;color:#333}
+.facts{max-width:1100px;margin:36px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:800px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fact{background:#fff;border:1px solid #ececf0;border-radius:18px;padding:16px 18px}.fact span{display:block;font-size:12.5px;color:#6e6e73;font-weight:600}.fact b{font-size:16px}
+.more{max-width:1100px;margin:44px auto 0;padding:0 20px 60px}.more h2{font-family:Fraunces,Georgia,serif;font-weight:600}
+.mgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.mc{background:#fff;border:1px solid #ececf0;border-radius:20px;overflow:hidden;text-decoration:none}.mc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.mc div{padding:12px 14px}.mc b{display:block}.mc span{color:#6e6e73;font-size:13px}
+footer{padding:24px 20px;text-align:center;color:#6e6e73;font-size:13px;border-top:1px solid #ececf0;background:#fff}
+</style></head><body>
+<header class="bar"><a class="brand" id="brand" href="#"><img id="logo" alt=""><span id="bname"></span></a><div style="display:flex;gap:8px"><a class="btn" id="backAdmin" href="#">Backend</a><a class="btn p" id="order" href="#" target="_blank" rel="noopener">Order online</a></div></header>
+<div class="hero"><img id="hero" alt=""><div><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="sub" id="sub"></p><span class="price" id="price" hidden></span><p class="intro" id="intro"></p></div></div>
+<div class="facts" id="facts"></div>
+<main id="secs"></main>
+<div class="more" id="more"></div>
+<footer id="foot"></footer>
+<script src="kitchen-data.js"></script>
+<script src="kitchen-store.js"></script>
+<script src="backend-core.js"></script>
+<script src="backend-modules.js"></script>
+<script>
+(function(){
+var e=RB.esc,site=RB.site(),q=new URLSearchParams(location.search);
+document.documentElement.style.setProperty('--p',(site.theme&&site.theme.primary)||'#c0261a');
+var list=RB.journal(),j=list.filter(function(x){return x.id===q.get('dish');})[0]||list[0];
+document.title=(j?j.title:'Dish journal')+' · '+site.name;
+document.getElementById('logo').src=site.logo;document.getElementById('logo').alt=site.name;document.getElementById('bname').textContent=site.name;
+document.getElementById('brand').href=RB.base;document.getElementById('backAdmin').href='./'+RB.hash('content');
+var ord=(site&&RB.SD.restaurant)||{};var od=(window.PHO_SITE.data.settings.order||[])[0];var ol=document.getElementById('order');if(od)ol.href=od.url;else ol.href=RB.base;
+if(!j){document.getElementById('title').textContent='No dish pages yet';return;}
+document.getElementById('hero').src=j.image;document.getElementById('hero').alt=j.title;
+document.getElementById('kicker').textContent=j.kicker||'Dish journal';
+document.getElementById('title').textContent=j.title;document.getElementById('sub').textContent=j.sub||'';
+if(j.price){var p=document.getElementById('price');p.hidden=false;p.textContent=j.price;}
+document.getElementById('intro').textContent=j.intro||'';
+document.getElementById('facts').innerHTML=(j.facts||[]).map(function(f){return '<div class="fact"><span>'+e(f[0])+'</span><b>'+e(f[1])+'</b></div>';}).join('');
+document.getElementById('secs').innerHTML=(j.sections||[]).map(function(s){return '<section><h2>'+e(s.h)+'</h2><p>'+e(s.p)+'</p></section>';}).join('');
+var others=list.filter(function(x){return x.id!==j.id;});
+document.getElementById('more').innerHTML=others.length?'<h2>More from the dish journal</h2><div class="mgrid">'+others.map(function(x){return '<a class="mc" href="'+RB.journalUrl(x.id)+'"><img src="'+e(x.image)+'" alt="'+e(x.title)+'"><div><b>'+e(x.title)+'</b><span>'+e(x.sub||'')+'</span></div></a>';}).join('')+'</div>':'';
+document.getElementById('foot').textContent=site.name+(site.address?' · '+site.address:'')+(site.phone?' · '+site.phone:'');
+})();
+</script>
+</body></html>
