@@ -95,8 +95,10 @@
     });
   }
 
-  function runScripts(scope){
-    scope.querySelectorAll('script').forEach(function(old){
+  function runScripts(nodes){
+    var list=[];
+    nodes.forEach(function(n){ if(n.nodeType!==1) return; if(n.tagName==='SCRIPT') list.push(n); n.querySelectorAll('script').forEach(function(x){list.push(x)}); });
+    list.forEach(function(old){
       var s=document.createElement('script');
       Array.prototype.slice.call(old.attributes).forEach(function(at){s.setAttribute(at.name,at.value)});
       s.textContent=old.textContent;
@@ -126,7 +128,7 @@
       gate.hidden=true;
       state='active';
       document.body.classList.add('mounted');
-      runScripts(document.body);
+      runScripts(nodes);
       if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView();}
     }).catch(function(){
       showLocked(null);
