@@ -32,6 +32,11 @@
   @keyframes gfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   body.mounted{animation:gfade .45s ease both}
   @media (max-width:420px){.g-card{padding:32px 22px 26px;border-radius:24px}.g-card h1{font-size:26px}}
+
+  /* view-only */
+  body, body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  img, svg{pointer-events:none;-webkit-user-drag:none;user-drag:none}
+  @media print{body{display:none!important}}
 </style>
 </head>
 <body>
@@ -163,6 +168,15 @@
   window.addEventListener('pageshow',function(e){ if(e.persisted) check(); });
   setInterval(function(){ if(document.visibilityState==='visible') check(); },60000);
   check();
+})();
+</script>
+
+<script>
+(function(){
+  ['contextmenu','copy','cut','dragstart'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},true)});
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey) && ['s','p','u','c'].indexOf(String(e.key).toLowerCase())>=0){e.preventDefault();e.stopPropagation();}
+  },true);
 })();
 </script>
 </body>

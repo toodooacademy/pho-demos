@@ -440,6 +440,11 @@ a,button,.brand,.navlinks span,.navcta,.pcard,.btn,.tel{cursor:default!important
 .navlinks span{color:inherit}
 *{-webkit-tap-highlight-color:transparent}
 
+
+/* view-only */
+body, body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img, svg{pointer-events:none;-webkit-user-drag:none}
+@media print{body{display:none!important}}
 </style>
 </head>
 <body>
@@ -727,5 +732,13 @@ a,button,.brand,.navlinks span,.navcta,.pcard,.btn,.tel{cursor:default!important
 
 <footer><div class="wrap">Pho South Bay · 2130 W Redondo Beach Blvd Ste D, Torrance, CA 90504 · (310) 817-4111<br>Prepared by TOP Consulting · Kevin Tran · (310) 806-3391</div></footer>
 
+<script>
+(function(){
+  ['contextmenu','copy','cut','dragstart'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},true)});
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey) && ['s','p','u','c'].indexOf(String(e.key).toLowerCase())>=0){e.preventDefault();e.stopPropagation();}
+  },true);
+})();
+</script>
 </body>
 </html>
