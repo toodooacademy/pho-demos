@@ -398,3 +398,4 @@
  #kmodal .pol tbody td.num input{text-align:left;height:40px;font-size:15px}
 }
 @media(max-width:640px){#kmodal .pol tbody td[data-lbl]:not(.pc-item):not(.pc-rm)::before{content:attr(data-lbl)} #kmodal .pol tbody tr:not(:has(select)):not(:has(input)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){#kmodal .pol tbody td select{font-size:13px;padding:0 4px} #kmodal .pol tbody td.pc-rm .link{width:32px;height:40px} #kmodal .pol tbody tr{grid-template-columns:repeat(3,minmax(0,1fr)) 36px} #kmodal .pol tbody tr:has(.pc-rm) td.pc-item{grid-column:1/-2}}
