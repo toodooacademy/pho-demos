@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pho South Bay · Proposal by TOP Consulting</title>
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{--ink:#1d1d1f;--muted:#6e6e73;--soft:#f5f5f7;--line:#e5e5ea;--red:#c0261a;--redsoft:#fdf1ef;--green:#1f8a4c;--gold:#b7791f;--r:24px;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Inter,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;line-height:1.45;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;white-space:nowrap}
+.brand img{width:32px;height:32px;border-radius:50%}
+.brand span.by{color:var(--muted);font-weight:400}
+.navlinks{display:flex;gap:22px;font-size:13px;color:#424245}
+.navlinks a:hover{color:var(--red)}
+.navcta{font-size:13px;font-weight:600;background:var(--red);color:#fff;padding:8px 14px;border-radius:999px;white-space:nowrap}
+/* type */
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+.h1{font-size:clamp(44px,7.4vw,92px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0}
+.h2{font-size:clamp(32px,4.6vw,56px);line-height:1.06;letter-spacing:-.03em;font-weight:700;margin:0}
+.lead{font-size:clamp(17px,1.6vw,21px);color:var(--muted);margin:18px 0 0;max-width:720px}
+.sec{padding:96px 0;border-top:1px solid var(--line)}
+.sec.alt{background:var(--soft)}
+.shead{max-width:820px;margin-bottom:44px}
+.pnum{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:14px}
+.pnum b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:12px}
+/* hero */
+.hero{padding:72px 0 64px;text-align:center;background:radial-gradient(120% 80% at 50% 0%,#fff5f3 0%,#ffffff 60%)}
+.hero .logo{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;box-shadow:0 10px 30px rgba(0,0,0,.10)}
+.hero .prep{color:var(--muted);font-size:15px;margin:0 0 26px}
+.hero .lead{margin-left:auto;margin-right:auto}
+.hero .for{font-size:15px;color:var(--muted);margin-top:22px}
+.pillars{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:48px;text-align:left}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:0 6px 20px rgba(0,0,0,.04);transition:transform .25s ease,box-shadow .25s ease}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.pcard .ic{width:38px;height:38px;border-radius:12px;background:var(--redsoft);display:grid;place-items:center;color:var(--red);margin-bottom:12px}
+.pcard small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.pcard b{display:block;font-size:15px;line-height:1.25;margin-top:2px;letter-spacing:-.01em}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--line);background:#fff;transition:all .2s}
+.btn:hover{border-color:#c7c7cc}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:#a81f15}
+.heroimg{margin:56px auto 0;max-width:980px;position:relative}
+/* devices */
+.mac{background:linear-gradient(180deg,#fbfbfd,#ececf0);border:1px solid #dcdce1;border-radius:18px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.05)}
+.mac .bar{display:flex;align-items:center;gap:6px;padding:2px 6px 10px}
+.mac .bar i{width:10px;height:10px;border-radius:50%;background:#d6d6db;display:block}
+.mac .bar .url{margin:0 auto;font-size:11px;color:#86868b;background:#fff;border:1px solid #e5e5ea;border-radius:6px;padding:3px 16px;max-width:60%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mac .scr{border-radius:10px;overflow:hidden;background:#fff;border:1px solid #e5e5ea}
+.mac .scr img{width:100%}
+.mac .base{height:8px}
+.phone{background:linear-gradient(160deg,#f7f7f9,#e3e3e8);border:1px solid #d2d2d7;border-radius:44px;padding:10px;box-shadow:0 24px 50px rgba(0,0,0,.14),inset 0 0 0 2px #fff}
+.phone .scr{border-radius:35px;overflow:hidden;background:#fff;position:relative}
+.phone .scr img{width:100%}
+.ipad{background:linear-gradient(160deg,#f7f7f9,#e3e3e8);border:1px solid #d2d2d7;border-radius:30px;padding:16px;box-shadow:0 28px 56px rgba(0,0,0,.14),inset 0 0 0 2px #fff}
+.ipad .scr{border-radius:14px;overflow:hidden;background:#fff}
+.ipad .scr img{width:100%}
+.crop{overflow:hidden}
+.crop img{width:100%}
+/* grids */
+.cards{display:grid;gap:14px}
+.c5{grid-template-columns:repeat(5,1fr)}
+.c4{grid-template-columns:repeat(4,1fr)}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.alt .card{border-color:#e8e8ed}
+.card .ic{width:40px;height:40px;border-radius:12px;background:var(--redsoft);color:var(--red);display:grid;place-items:center;margin-bottom:14px}
+.card h3{font-size:17px;margin:0 0 6px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.showcase{display:grid;grid-template-columns:1.7fr .8fr;gap:28px;align-items:end}
+.showcase .phone{max-width:290px;justify-self:center}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+/* journal */
+.jgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+.jstack{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.jcard{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.jcard .ph{height:300px;overflow:hidden;background:var(--soft)}
+.jcard .ph img{width:100%}
+.jcard .tx{padding:16px 18px}
+.jcard small{color:var(--red);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.jcard h3{margin:4px 0 4px;font-size:18px}
+.jcard p{margin:0;color:var(--muted);font-size:14px}
+.story{display:grid;gap:10px}
+.story .row{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.story .row .ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--redsoft);color:var(--red);display:grid;place-items:center}
+.story .row b{display:block;font-size:15.5px}
+.story .row span{color:var(--muted);font-size:14px}
+/* social */
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.wk{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.wk .im{aspect-ratio:4/3;overflow:hidden;position:relative}
+.wk .im img{width:100%;height:100%;object-fit:cover}
+.wk .im .n{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:var(--red)}
+.wk .tx{padding:14px 16px 16px}
+.wk h3{font-size:16px;margin:0 0 4px;letter-spacing:-.01em}
+.wk p{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+.plats{display:flex;flex-wrap:wrap;gap:6px}
+.plat{font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;background:var(--soft);color:#424245;border:1px solid var(--line)}
+.socialshow{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:center;margin-top:44px}
+.posts{display:grid;gap:14px}
+.post{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+.post .hd{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.post .hd img{width:30px;height:30px;border-radius:50%}
+.post .hd b{font-size:14px}
+.post .hd small{display:block;color:var(--muted);font-size:12px}
+.post .hd .pl{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--red);background:var(--redsoft);padding:3px 9px;border-radius:999px}
+.post .im{aspect-ratio:1/1;overflow:hidden}
+.post .im.wide{aspect-ratio:16/10}
+.post .im img{width:100%;height:100%;object-fit:cover}
+.post .bd{padding:12px 14px 14px;font-size:13.5px}
+.post .bd .tags{color:#3b6ea5;font-size:12.5px;margin-top:4px}
+.posts.two{grid-template-columns:1fr 1fr}
+/* menu flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:28px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;position:relative}
+.step .ic{width:36px;height:36px;border-radius:10px;background:var(--redsoft);color:var(--red);display:grid;place-items:center;margin-bottom:10px}
+.step b{display:block;font-size:15px}
+.step span{color:var(--muted);font-size:13px}
+.sync{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:22px;font-size:14px;color:var(--muted)}
+.sync b{background:var(--redsoft);color:var(--red);padding:6px 12px;border-radius:999px;font-size:13.5px}
+/* inventory */
+.phones3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.phones3 .phone{max-width:280px;margin:0 auto}
+.lbl{text-align:center;margin-top:14px}
+.lbl b{display:block;font-size:17px}
+.lbl span{color:var(--muted);font-size:14px}
+/* ops */
+.ops{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.05)}
+.panel h3{margin:0 0 4px;font-size:19px;letter-spacing:-.01em}
+.panel .sub{margin:0 0 16px;color:var(--muted);font-size:14px}
+.sched{width:100%;border-collapse:separate;border-spacing:4px;font-size:12.5px}
+.sched th{font-weight:600;color:var(--muted);font-size:12px;padding:4px 2px;text-align:center}
+.sched th.r{text-align:left;padding-left:4px}
+.sched td.r{font-weight:600;font-size:13px;white-space:nowrap;padding-right:6px}
+.sched td.c{border-radius:8px;text-align:center;padding:7px 2px;font-weight:600;font-size:11.5px;line-height:1.2}
+.am{background:#fff1e6;color:#9a4a12}
+.pm{background:#fdeceb;color:#a3221a}
+.full{background:#eef5ee;color:#1f6b3d}
+.off{background:var(--soft);color:#aeaeb2}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cover{margin-top:16px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end;height:70px}
+.cover div{background:linear-gradient(180deg,#f3b7b1,#c0261a);border-radius:6px 6px 3px 3px;opacity:.9}
+.coverlbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.clock{max-width:330px;margin:0 auto}
+.clock .scr{padding:18px 16px 20px;background:#fff}
+.clk-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)}
+.clk-time{font-size:44px;font-weight:700;letter-spacing:-.03em;text-align:center;margin:10px 0 0}
+.clk-date{text-align:center;color:var(--muted);font-size:13px;margin-bottom:12px}
+.who{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:10px 12px}
+.who .av{width:36px;height:36px;border-radius:50%;background:var(--redsoft);color:var(--red);display:grid;place-items:center;font-weight:700}
+.who b{font-size:14px;display:block}
+.who small{color:var(--green);font-size:12px;font-weight:600}
+.pin{display:flex;justify-content:center;gap:12px;margin:14px 0}
+.pin i{width:12px;height:12px;border-radius:50%;background:var(--ink);display:block}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad div{background:var(--soft);border-radius:14px;text-align:center;padding:10px 0;font-size:19px;font-weight:600}
+.cio{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.cio div{border-radius:14px;text-align:center;padding:12px 0;font-weight:700;font-size:15px}
+.cio .in{background:var(--red);color:#fff}
+.cio .out{background:#fff;border:1px solid var(--line)}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.stats3 div{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center}
+.stats3 b{display:block;font-size:15px}
+.stats3 small{color:var(--muted);font-size:11px}
+.ops2{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;margin-top:24px;align-items:center}
+/* rollout */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.tl{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 20px}
+.tl .w{display:inline-block;font-size:12px;font-weight:700;color:var(--red);background:var(--redsoft);border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.tl h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+.tl p{margin:0;color:var(--muted);font-size:14.5px}
+.own{margin-top:28px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.ownbox{border-radius:24px;padding:30px;background:linear-gradient(135deg,#fff6f4,#fff);border:1px solid #f3d9d5}
+.ownbox h3{margin:0 0 8px;font-size:26px;letter-spacing:-.02em}
+.ownbox p{margin:0;color:#424245;font-size:16px}
+.contact{border-radius:24px;padding:30px;background:#fff;border:1px solid var(--line)}
+.contact small{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.contact h3{margin:6px 0 2px;font-size:24px;letter-spacing:-.02em}
+.contact p{margin:0 0 14px;color:var(--muted)}
+.contact a.tel{font-size:22px;font-weight:700;color:var(--red)}
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;background:#fff}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1024px){
+  .pillars{grid-template-columns:repeat(3,1fr)}
+  .c5{grid-template-columns:repeat(3,1fr)}
+  .weeks{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:repeat(3,1fr)}
+  .navlinks{display:none}
+}
+@media (max-width:820px){
+  .sec{padding:68px 0}
+  .showcase{grid-template-columns:1fr}
+  .showcase .phone{max-width:260px}
+  .jgrid{grid-template-columns:1fr}
+  .socialshow{grid-template-columns:1fr}
+  .ops,.ops2{grid-template-columns:1fr}
+  .own{grid-template-columns:1fr}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .c4{grid-template-columns:repeat(2,1fr)}
+  .jstack{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .hero{padding:48px 0 44px}
+  .pillars{grid-template-columns:repeat(2,1fr)}
+  .c5,.c3,.c4{grid-template-columns:1fr 1fr}
+  .c5 .card:last-child{grid-column:1/-1}
+  .flow{grid-template-columns:1fr 1fr}
+  .phones3{grid-template-columns:1fr;gap:36px}
+  .jstack{grid-template-columns:1fr}
+  .jcard .ph{height:auto;aspect-ratio:4/3}
+  .weeks{grid-template-columns:1fr}
+  .wk{flex-direction:row}
+  .wk .im{width:38%;aspect-ratio:auto;flex:none}
+  .timeline{grid-template-columns:1fr}
+  .brand span.by{display:none}
+  .sched{font-size:11px}
+  .sched td.c{font-size:10px;padding:6px 1px}
+  .posts.two{grid-template-columns:1fr 1fr}
+  .panel{padding:16px}
+}
+
+/* print */
+@media print{
+  @page{size:letter;margin:0.45in 0.45in 0.5in}
+  html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .nav,.noprint{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .reveal{opacity:1!important;transform:none!important}
+  .hero{padding:30px 0 10px;break-after:page}
+  .hero .logo{width:80px;height:80px}
+  .h1{font-size:60px}
+  .sec{padding:0;border-top:none;break-before:page;background:#fff!important}
+  .shead{margin-bottom:22px}
+  .h2{font-size:36px}
+  .lead{font-size:15px;margin-top:10px}
+  .card,.pcard,.wk,.tl,.panel,.jcard,.post,.step,.ownbox,.contact,.story .row,.mac,.phone,.ipad{break-inside:avoid;box-shadow:none!important}
+  .pillars{grid-template-columns:repeat(6,1fr);margin-top:30px}
+  .pcard{padding:12px 10px}
+  .pcard b{font-size:12.5px}
+  .heroimg{margin-top:30px;max-width:640px}
+  .links{margin-top:22px}
+  .btn{padding:8px 14px;font-size:12.5px}
+  .showcase{grid-template-columns:1.7fr .75fr;gap:18px}
+  .cards{margin-top:18px!important}
+  .card{padding:14px 14px}
+  .card p{font-size:12.5px}
+  .card h3{font-size:14.5px}
+  .c5{grid-template-columns:repeat(5,1fr)}
+  .jgrid{grid-template-columns:1fr 1fr;gap:20px}
+  .jstack{display:none}
+  .jcard .ph{height:230px}
+  .weeks{grid-template-columns:repeat(4,1fr);gap:10px}
+  .wk .tx{padding:10px 12px}
+  .wk h3{font-size:13.5px}
+  .wk p{font-size:12px}
+  .socialshow{grid-template-columns:1.5fr 1fr;gap:18px;margin-top:20px}
+  .flow{grid-template-columns:repeat(5,1fr)}
+  .phones3{grid-template-columns:repeat(3,1fr);gap:20px}
+  .phones3 .phone{max-width:220px}
+  .ops{grid-template-columns:1.35fr 1fr;gap:16px}
+  .ops2{grid-template-columns:.8fr 1.6fr;gap:16px;margin-top:16px}
+  .clock{max-width:250px}
+  .clk-time{font-size:34px}
+  .timeline{grid-template-columns:repeat(4,1fr)}
+  .own{grid-template-columns:1.2fr 1fr}
+  footer{padding:18px 0 0}
+  a[href]::after{content:none!important}
+}
+/* PO system */
+.po{display:grid;grid-template-columns:.85fr 1.35fr;gap:28px;align-items:start;margin-top:48px}
+.po .phone{max-width:290px;margin:0 auto}
+.poed{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 50px rgba(0,0,0,.10);overflow:hidden}
+.poed .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 24px 16px;border-bottom:1px solid var(--line)}
+.poed .top small{color:var(--red);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.poed .top h3{margin:4px 0 2px;font-size:24px;letter-spacing:-.02em}
+.poed .top p{margin:0;color:var(--muted);font-size:14px}
+.poed .top .logo{width:44px;height:44px;border-radius:50%}
+.flowpills{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 24px;background:#fbfbfd;border-bottom:1px solid var(--line)}
+.fp{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:999px;padding:6px 12px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.fp.on{background:var(--red);border-color:var(--red);color:#fff}
+.fp.next{color:var(--ink)}
+.farr{color:#aeaeb2;font-size:14px}
+.pometa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 24px 4px}
+.pometa div{background:var(--soft);border-radius:14px;padding:10px 12px}
+.pometa small{display:block;color:var(--muted);font-size:12px}
+.pometa b{font-size:14px}
+.potable{width:calc(100% - 48px);margin:14px 24px 0;border-collapse:collapse;font-size:14px}
+.potable th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+.potable th:first-child{text-align:left}
+.potable td{padding:9px 6px;border-bottom:1px solid #f0f0f3;text-align:right;white-space:nowrap}
+.potable td:first-child{text-align:left;white-space:normal;font-weight:600}
+.potable td:first-child small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.potable tr.more td{color:var(--muted);font-weight:500;font-style:normal}
+.potot{display:flex;justify-content:flex-end;gap:28px;align-items:baseline;padding:14px 30px 4px}
+.potot span{color:var(--muted);font-size:14px}
+.potot b{font-size:26px;letter-spacing:-.02em}
+.poact{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:12px 24px 20px}
+.poact span{font-size:13.5px;font-weight:600;border-radius:999px;padding:9px 16px;border:1px solid var(--line);background:#fff}
+.poact span.pri{background:var(--red);border-color:var(--red);color:#fff}
+.poact span.ok{background:#eef5ee;border-color:#d6e8d8;color:#1f6b3d}
+.ponote{margin:12px 24px 0;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.ponote i{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;flex:none}
+.posteps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+@media (max-width:820px){.po{grid-template-columns:1fr}.posteps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){
+  .poed .top{padding:18px 16px 14px}.poed .top h3{font-size:20px}
+  .flowpills{padding:12px 16px;gap:6px}.fp{font-size:12px;padding:5px 10px}
+  .pometa{grid-template-columns:1fr 1fr;padding:14px 16px 2px}
+  .potable{width:calc(100% - 32px);margin:12px 16px 0;font-size:13px}
+  .potable th:nth-child(3),.potable td:nth-child(3){display:none}
+  .potable td,.potable th{padding:8px 4px}
+  .poact{padding:12px 16px 18px;justify-content:stretch}.poact span{flex:1;text-align:center;padding:9px 8px;font-size:12.5px}
+  .ponote{margin:12px 16px 0}.potot{padding:12px 20px 2px}
+}
+@media print{
+  .po{grid-template-columns:.8fr 1.4fr;gap:18px;margin-top:22px}
+  .po .phone{max-width:215px}
+  .poed,.fp{box-shadow:none!important;break-inside:avoid}
+  .poed .top{padding:14px 18px 10px}.poed .top h3{font-size:19px}
+  .flowpills{padding:9px 18px}
+  .pometa{padding:10px 18px 2px}
+  .potable{width:calc(100% - 36px);margin:8px 18px 0;font-size:12px}
+  .potable td{padding:5px 6px}
+  .potot b{font-size:21px}
+  .poact{padding:8px 18px 14px}
+  .posteps{grid-template-columns:repeat(4,1fr);margin-top:16px}
+  .poblock{break-inside:avoid}
+}
+
+/* bubble map */
+.bm{margin-top:8px}
+.bm-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:28px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.06)}
+.bm-m{display:none}
+.bb{list-style:none;border-radius:999px;padding:12px 18px;font-weight:600;font-size:16px;text-align:center;border:2px solid}
+.bb.blue{background:#eaf3fd;border-color:#0071e3;color:#0a4f9e}
+.bb.gray{background:#f2f2f7;border-color:#d1d1d6;color:#1d1d1f}
+@media (max-width:760px){
+  .bm-img{display:none}
+  .bm-m{display:block;border:1px solid var(--line);border-radius:24px;padding:20px 16px 22px;background:#fff;box-shadow:0 16px 40px rgba(0,0,0,.05)}
+  .bm-legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .lp{font-size:13px;font-weight:600;border-radius:999px;padding:7px 13px}
+  .lp.blue{background:#0071e3;color:#fff}
+  .lp.gray{background:#f2f2f7;border:1px solid #d1d1d6;color:#1d1d1f}
+  .bm-center{width:150px;height:150px;border-radius:50%;border:1px solid var(--line);margin:20px auto 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+  .bm-center img{width:62px;height:62px}
+  .bm-center b{font-size:16px;margin-top:4px}
+  .bm-center small{font-size:12px;color:var(--muted)}
+  .bm-h{text-align:center;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:20px 0 10px}
+  .bm-h.blue{color:#0071e3}.bm-h.gray{color:#6e6e73}
+  .bm-list{margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .bb{font-size:14px;padding:11px 8px;line-height:1.25;display:flex;align-items:center;justify-content:center}
+}
+@media (max-width:360px){.bm-list{grid-template-columns:1fr}}
+section[id],.poblock[id]{scroll-margin-top:76px}
+@media print{
+  #map{break-before:page}
+  .bm-img{box-shadow:none!important;border-radius:16px}
+  .bm-m{display:none!important}
+  .bm-img{display:block!important}
+}
+
+/* small-phone fit */
+.showcase>*,.jgrid>*,.socialshow>*,.ops>*,.ops2>*,.po>*,.own>*,.phones3>*,.jstack>*{min-width:0}
+.mac,.phone,.ipad,.panel{max-width:100%}
+@media (max-width:400px){
+  .sched{border-spacing:2px;font-size:10.5px}
+  .sched td.r{font-size:11.5px;padding-right:3px}
+  .sched td.c,.sched td{padding-left:1px;padding-right:1px}
+  .sched td.full{font-size:9.5px}
+  .panel{padding:16px 12px}
+}
+
+@media print{
+  /* tighten pagination */
+  .hero{padding:18px 0 0}
+  .hero .logo{width:64px;height:64px}
+  .h1{font-size:54px}
+  .heroimg{margin-top:18px;max-width:500px}
+  .pillars{margin-top:20px}
+  #menu .scr.crop{max-height:470px!important}
+  #menu .flow{margin-top:16px}
+  #inventory .phones3 .phone{max-width:190px}
+  #inventory .phones3{gap:16px}
+  #inventory .cards{margin-top:18px!important}
+  .poblock{break-inside:auto;margin-top:26px!important}
+  .poblock .h2{font-size:30px!important}
+  .poblock .shead{margin-bottom:10px}
+  .po{margin-top:12px;grid-template-columns:.62fr 1.5fr}
+  .po .phone{max-width:180px}
+  .po .cap{font-size:11px}
+  .poed .top{padding:10px 16px 8px}
+  .poed .top h3{font-size:17px}
+  .poed .top .logo{width:34px;height:34px}
+  .flowpills{padding:7px 16px}
+  .pometa{padding:8px 16px 0}
+  .pometa div{padding:6px 10px}
+  .potable{margin-top:6px;font-size:11px}
+  .potable td{padding:3px 6px}
+  .potable th{padding:5px 6px}
+  .potable td:first-child small{font-size:10px}
+  .potot{padding:6px 24px 0}
+  .potot b{font-size:18px}
+  .ponote{margin-top:4px;font-size:11px}
+  .poact{padding:6px 16px 10px}
+  .poact span{padding:6px 12px;font-size:12px}
+  .posteps{margin-top:10px;gap:8px}
+  .posteps .step{padding:10px}
+}
+
+@media print{
+  .poblock{zoom:.85}
+  .poblock{break-inside:avoid}
+}
+
+@media print{
+  #website{zoom:.95}
+}
+
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="Pho South Bay logo"><span>Pho South Bay</span><span class="by">· Proposal by TOP Consulting</span></a>
+  <div class="navlinks"><a href="#map">Map</a><a href="#website">Website</a><a href="#stories">Dish Stories</a><a href="#social">Social</a><a href="#menu">Menu</a><a href="#inventory">Inventory</a><a href="#po">Purchase Orders</a><a href="#team">Team &amp; POS</a><a href="#rollout">Rollout</a></div>
+  <a class="navcta" href="tel:+13108063391">Talk to Kevin</a>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero" id="top"><div class="wrap">
+  <img class="logo" src="assets/logo.png" alt="Pho South Bay logo">
+  <p class="eyebrow">Prepared by TOP Consulting</p>
+  <h1 class="h1">Pho South Bay,<br>Built to Stand Out.</h1>
+  <p class="lead">Turning Pho South Bay's craft, menu, and daily operations into a complete modern brand and restaurant system you own outright.</p>
+  <p class="for">Prepared for Pho South Bay · 2130 W Redondo Beach Blvd Ste D, Torrance, CA 90504 · (310) 817-4111</p>
+
+  <div class="pillars">
+    <a class="pcard" href="#website"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div><small>Pillar 1</small><b>Website &amp; Local Presence</b></a>
+    <a class="pcard" href="#stories"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7M8 15h4"/></svg></div><small>Pillar 2</small><b>Branding &amp; Dish Stories</b></a>
+    <a class="pcard" href="#social"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div><small>Pillar 3</small><b>2 Months of Social Content</b></a>
+    <a class="pcard" href="#menu"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><small>Pillar 4</small><b>Rich, Easy-Update Menu</b></a>
+    <a class="pcard" href="#inventory"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/></svg></div><small>Pillar 5</small><b>Inventory, Waste &amp; Reorder</b></a>
+    <a class="pcard" href="#team"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 4a3.5 3.5 0 0 1 0 8M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></div><small>Pillar 6</small><b>Scheduling, Clock-In &amp; POS</b></a>
+  </div>
+
+  <div class="links noprint">
+    <a class="btn primary" href="https://toodooacademy.github.io/pho-demos/pho-south-bay/" target="_blank" rel="noopener">View the Website ↗</a>
+    <a class="btn" href="https://toodooacademy.github.io/pho-demos/admin/journal.html?site=pho-south-bay&amp;dish=pho-dac-biet" target="_blank" rel="noopener">Dish Journal ↗</a>
+    <a class="btn" href="https://toodooacademy.github.io/pho-demos/admin/?site=pho-south-bay" target="_blank" rel="noopener">Owner Backend ↗</a>
+    <a class="btn" href="https://toodooacademy.github.io/pho-demos/admin/pos/?site=pho-south-bay" target="_blank" rel="noopener">Tablet POS ↗</a>
+  </div>
+
+  <div class="heroimg">
+    <div class="mac"><div class="bar"><i></i><i></i><i></i><span class="url">Pho South Bay · Torrance</span></div><div class="scr"><img src="assets/store-desktop.jpg" alt="Pho South Bay website on desktop"></div></div>
+  </div>
+</div></header>
+
+<!-- BUBBLE MAP -->
+<section class="sec" id="map"><div class="wrap">
+  <div class="shead reveal" style="text-align:center;margin-left:auto;margin-right:auto">
+    <div class="pnum" style="justify-content:center"><b>Map</b> Who Focuses on What</div>
+    <h2 class="h2">Your craft stays yours.<br>The rest is on us.</h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Here is what you stay focused on, and everything TOP Consulting takes off your plate.</p>
+  </div>
+  <div class="bm reveal">
+    <img class="bm-img" src="assets/bubble-map.svg" alt="Bubble map: TOP Consulting's work in blue around Pho South Bay, areas the owner covers in soft gray">
+    <div class="bm-m">
+      <div class="bm-legend"><span class="lp blue">TOP Consulting · Kevin's work</span><span class="lp gray">Pho South Bay · areas the owner covers</span></div>
+      <div class="bm-center"><img src="assets/logo.png" alt="Pho South Bay logo"><b>Pho South Bay</b><small>Torrance · South Bay</small></div>
+      <p class="bm-h blue">TOP Consulting takes care of</p>
+      <ul class="bm-list"><li class="bb blue">Custom Website &amp; Local SEO</li><li class="bb blue">Dish Story Landing Pages</li><li class="bb blue">2-Month Social Media Content</li><li class="bb blue">Rich Menu &amp; Easy Uploads</li><li class="bb blue">Inventory &amp; Waste Tracking</li><li class="bb blue">Purchase Order (PO) System</li><li class="bb blue">Employee Scheduling &amp; Clock-In/Out</li><li class="bb blue">Secure Tablet POS</li></ul>
+      <p class="bm-h gray">You stay focused on</p>
+      <ul class="bm-list"><li class="bb gray">Broth &amp; Culinary Craft</li><li class="bb gray">Kitchen Prep &amp; Quality</li><li class="bb gray">Dining Room &amp; Hospitality</li><li class="bb gray">Supplier Relationships &amp; Tasting</li><li class="bb gray">Hiring &amp; Team Culture</li><li class="bb gray">Daily Guest Experience</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- PILLAR 1 -->
+<section class="sec alt" id="website"><div class="wrap">
+  <div class="shead reveal">
+    <div class="pnum"><b>1</b> Custom Website &amp; Strong Local Market Presence</div>
+    <h2 class="h2">Your kitchen, front and center in the South Bay.</h2>
+    <p class="lead">A fast, beautiful website built around Pho South Bay's real menu, photos, hours, and Torrance location, designed to turn searches into orders.</p>
+  </div>
+  <div class="showcase reveal">
+    <div><div class="mac"><div class="bar"><i></i><i></i><i></i><span class="url">Pho South Bay · Menu</span></div><div class="scr"><img src="assets/store-desktop-menu.jpg" alt="Pho South Bay menu on desktop"></div></div><p class="cap">Desktop · Full menu with photos and prices</p></div>
+    <div><div class="phone"><div class="scr"><img src="assets/store-mobile.jpg" alt="Pho South Bay website on mobile"></div></div><p class="cap">Mobile · Call, directions, and order in one tap</p></div>
+  </div>
+  <div class="cards c5 reveal" style="margin-top:36px">
+    <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Local Torrance SEO</h3><p>Google Maps, local search, and dish-level pages that help neighbors find you first.</p></div>
+    <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></div><h3>Direct Online Ordering</h3><p>Guests order straight from your site, commission-free, with every order in your own system.</p></div>
+    <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Instant Mobile Speed</h3><p>Lightweight pages that open quickly on any phone, right when hunger strikes.</p></div>
+    <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>English &amp; Vietnamese</h3><p>A modern presentation with dish names in both languages, welcoming every guest.</p></div>
+    <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Yours to Own</h3><p>Your domain, your content, your customer list. Full ownership handed over to you.</p></div>
+  </div>
+</div></section>
+
+<!-- PILLAR 2 -->
+<section class="sec" id="stories"><div class="wrap">
+  <div class="shead reveal">
+    <div class="pnum"><b>2</b> Product Branding &amp; Behind-the-Scenes Dish Stories</div>
+    <h2 class="h2">Every signature dish gets its own story.</h2>
+    <p class="lead">Branded dish journal pages that go deep on history, broth, and craft, so each bowl becomes a shareable story that ranks on Google and brings guests back.</p>
+  </div>
+  <div class="jgrid reveal">
+    <div class="mac"><div class="bar"><i></i><i></i><i></i><span class="url">Dish Journal · Phở Đặc Biệt</span></div><div class="scr crop" style="max-height:620px"><img src="assets/journal-pho-dac-biet.jpg" alt="Phở Đặc Biệt dish journal page"></div></div>
+    <div class="story">
+      <div class="row"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>A short history</b><span>Where the dish comes from and how it traveled to Torrance.</span></div></div>
+      <div class="row"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-1.5 1-1.5 1-3M13 7c0-1.5 1-1.5 1-3"/></svg></div><div><b>The simmered broth</b><span>Beef bones, charred onion and ginger, cinnamon and clove, simmered for hours.</span></div></div>
+      <div class="row"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/></svg></div><div><b>In the bowl</b><span>Cuts, noodles, and the fresh herbs served on the side.</span></div></div>
+      <div class="row"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.8 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><div><b>How to enjoy it</b><span>Pairing tips, from Thai basil and lime to a side of hoisin and sriracha.</span></div></div>
+      <div class="row"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></div><div><b>Order Now, right on the page</b><span>Every story leads straight to an order.</span></div></div>
+    </div>
+  </div>
+  <div class="jstack reveal">
+    <div class="jcard"><div class="ph"><img src="assets/journal-pho-dac-biet.jpg" alt="Phở Đặc Biệt journal"></div><div class="tx"><small>Dish Journal · Phở</small><h3>Phở Đặc Biệt</h3><p>Signature Phở · the house bowl · $17</p></div></div>
+    <div class="jcard"><div class="ph"><img src="assets/journal-bun-bo-hue.jpg" alt="Bún Bò Huế journal"></div><div class="tx"><small>Dish Journal · Huế</small><h3>Bún Bò Huế</h3><p>Spicy Beef Soup · from the imperial city · $18</p></div></div>
+    <div class="jcard"><div class="ph"><img src="assets/journal-com-suon-nuong.jpg" alt="Cơm Sườn Nướng journal"></div><div class="tx"><small>Dish Journal · Cơm Tấm</small><h3>Cơm Sườn Nướng</h3><p>Rice with Pork Chop, grilled over fire · $17</p></div></div>
+  </div>
+  <div class="reveal" style="margin-top:28px">
+    <div class="mac"><div class="bar"><i></i><i></i><i></i><span class="url">Owner Backend · Marketing · Content building</span></div><div class="scr"><img src="assets/content-building.jpg" alt="Content building: dish journal pages in the owner backend"></div></div>
+    <p class="cap">Add, edit, and publish a dish page for any item on the menu.</p>
+  </div>
+</div></section>
+
+<!-- PILLAR 3 -->
+<section class="sec alt" id="social"><div class="wrap">
+  <div class="shead reveal">
+    <div class="pnum"><b>3</b> Social Media Content, Lined Up &amp; Ready</div>
+    <h2 class="h2">Two months of posts, planned before day one.</h2>
+    <p class="lead">An 8-week content roadmap built on Pho South Bay's real dishes, tailored for Instagram, TikTok, Facebook, and Google Business Profile.</p>
+  </div>
+  <div class="weeks reveal">
+    <div class="wk"><div class="im"><span class="n">Week 1</span><img src="assets/dish-short-rib.jpg" alt="Short-rib pho"></div><div class="tx"><h3>Behind the Scenes: The Broth</h3><p>Slow-simmered bones, charred onion and ginger, the morning prep.</p><div class="plats"><span class="plat">Instagram</span><span class="plat">TikTok</span><span class="plat">Facebook</span></div></div></div>
+    <div class="wk"><div class="im"><span class="n">Week 2</span><img src="assets/dish-oxtail.jpg" alt="Oxtail pho"></div><div class="tx"><h3>Short-Rib &amp; Oxtail Spotlight</h3><p>Slow-braised signatures, close-ups, and the story behind each bowl.</p><div class="plats"><span class="plat">Instagram</span><span class="plat">Facebook</span><span class="plat">Google</span></div></div></div>
+    <div class="wk"><div class="im"><span class="n">Week 3</span><img src="assets/dish-bun-bo-hue.jpg" alt="Bún Bò Huế"></div><div class="tx"><h3>Bún Bò Huế Story &amp; Spice Guide</h3><p>The imperial city classic, plus how to build your perfect spicy bowl.</p><div class="plats"><span class="plat">Instagram</span><span class="plat">TikTok</span><span class="plat">Google</span></div></div></div>
+    <div class="wk"><div class="im"><span class="n">Week 4</span><img src="assets/dish-com-suon.jpg" alt="Cơm Sườn Nướng"></div><div class="tx"><h3>Torrance Lunch Rush</h3><p>Cơm Sườn Nướng off the grill, and quick lunch favorites.</p><div class="plats"><span class="plat">Instagram</span><span class="plat">TikTok</span><span class="plat">Facebook</span></div></div></div>
+    <div class="wk"><div class="im"><span class="n">Week 5</span><img src="assets/dish-hero.jpg" alt="Pho South Bay table spread"></div><div class="tx"><h3>Family &amp; Regulars Spotlight</h3><p>The people behind the counter and the faces who keep coming back.</p><div class="plats"><span class="plat">Facebook</span><span class="plat">Instagram</span><span class="plat">Google</span></div></div></div>
+    <div class="wk"><div class="im"><span class="n">Week 6</span><img src="assets/dish-spring-rolls.jpg" alt="Fresh spring rolls"></div><div class="tx"><h3>Fresh Herbs, Prep &amp; Kitchen Craft</h3><p>Herbs, rolls, and the daily prep that makes every plate fresh.</p><div class="plats"><span class="plat">TikTok</span><span class="plat">Instagram</span></div></div></div>
+    <div class="wk"><div class="im"><span class="n">Week 7</span><img src="assets/dish-egg-rolls.jpg" alt="Egg rolls"></div><div class="tx"><h3>Weekend Specials &amp; Gift Cards</h3><p>Weekend favorites and gift cards for friends and family.</p><div class="plats"><span class="plat">Facebook</span><span class="plat">Instagram</span><span class="plat">Google</span></div></div></div>
+    <div class="wk"><div class="im"><span class="n">Week 8</span><img src="assets/dish-pho-ga.jpg" alt="Chicken pho"></div><div class="tx"><h3>Customer Favorites &amp; Direct Ordering</h3><p>The most-loved bowls, with a clear push to order direct.</p><div class="plats"><span class="plat">Instagram</span><span class="plat">Facebook</span><span class="plat">Google</span></div></div></div>
+  </div>
+
+  <div class="socialshow reveal">
+    <div><div class="mac"><div class="bar"><i></i><i></i><i></i><span class="url">Owner Backend · Marketing · Social media studio</span></div><div class="scr crop" style="max-height:640px"><img src="assets/social-studio.jpg" alt="Social media studio with Pho South Bay dish photos"></div></div><p class="cap">Social media studio · 96 dish photos, captions, hashtags, and a post queue</p></div>
+    <div class="posts">
+      <div class="post"><div class="hd"><img src="assets/logo.png" alt=""><div><b>Pho South Bay</b><small>Torrance, CA</small></div><span class="pl">Instagram</span></div><div class="im wide"><img src="assets/dish-oxtail.jpg" alt="Oxtail pho"></div><div class="bd">Slow-braised oxtail, simmered for hours in our aromatic beef broth. 🍜<div class="tags">#PhoSouthBay #OxtailPho #TorranceEats</div></div></div>
+      <div class="posts two">
+        <div class="post"><div class="hd"><img src="assets/logo.png" alt=""><div><b>Pho South Bay</b><small>Week 3</small></div><span class="pl">TikTok</span></div><div class="im"><img src="assets/dish-bun-bo-hue.jpg" alt="Bún Bò Huế"></div><div class="bd">Bún Bò Huế spice guide<div class="tags">#BunBoHue</div></div></div>
+        <div class="post"><div class="hd"><img src="assets/logo.png" alt=""><div><b>Pho South Bay</b><small>Week 4</small></div><span class="pl">Google</span></div><div class="im"><img src="assets/dish-com-suon.jpg" alt="Cơm sườn"></div><div class="bd">Lunch in Torrance<div class="tags">Order direct</div></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PILLAR 4 -->
+<section class="sec" id="menu"><div class="wrap">
+  <div class="shead reveal">
+    <div class="pnum"><b>4</b> Rich Menu, Easy to Update &amp; Upload</div>
+    <h2 class="h2">Change it once. It's live everywhere.</h2>
+    <p class="lead">All 96 menu items across 7 categories, with photos, prices, and English and Vietnamese names, managed from your phone in seconds.</p>
+  </div>
+  <div class="showcase reveal" style="grid-template-columns:1.7fr .8fr">
+    <div><div class="mac"><div class="bar"><i></i><i></i><i></i><span class="url">Owner Backend · Menu editor</span></div><div class="scr crop" style="max-height:600px"><img src="assets/menu-editor.jpg" alt="Menu editor in the owner backend"></div></div><p class="cap">Menu editor · Photos, prices, sold-out and featured toggles, drag to reorder</p></div>
+    <div><div class="phone"><div class="scr"><img src="assets/store-mobile-menu.jpg" alt="Pho South Bay menu on mobile"></div></div><p class="cap">Your menu, live on the website</p></div>
+  </div>
+  <div class="flow reveal">
+    <div class="step"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><b>Upload a photo</b><span>Straight from your phone.</span></div>
+    <div class="step"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.7 5 3.2 5 1.3 5 3.3-2.2 3-5 3-5-1.1-5-3"/></svg></div><b>Change a price</b><span>Tap, type, save.</span></div>
+    <div class="step"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-6"/></svg></div><b>Adjust cost &amp; margin</b><span>See what each dish earns.</span></div>
+    <div class="step"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="3"/></svg></div><b>Mark sold out</b><span>One toggle, instantly.</span></div>
+    <div class="step"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></div><b>Publish specials</b><span>Seasonal dishes in one tap.</span></div>
+  </div>
+  <div class="sync reveal"><span>Updates automatically on</span><b>Website</b><b>Dish pages</b><b>Tablet POS</b><b>Social studio</b></div>
+</div></section>
+
+<!-- PILLAR 5 -->
+<section class="sec alt" id="inventory"><div class="wrap">
+  <div class="shead reveal">
+    <div class="pnum"><b>5</b> Smart Inventory, Waste Tracking &amp; Auto-Reorder</div>
+    <h2 class="h2">Know what's on the shelf, and what it costs.</h2>
+    <p class="lead">Live stock by ingredient, clear waste numbers, and suggested purchase orders built from par levels and the 7-day forecast.</p>
+  </div>
+  <div class="phones3 reveal">
+    <div><div class="phone"><div class="scr"><img src="assets/mobile-inventory.png" alt="Inventory on mobile"></div></div><div class="lbl"><b>Inventory</b><span>Par levels, expiry alerts, low-stock warnings, and stock value.</span></div></div>
+    <div><div class="phone"><div class="scr"><img src="assets/mobile-waste.png" alt="Waste tracking on mobile"></div></div><div class="lbl"><b>Waste tracking</b><span>14-day waste cost, % of food cost, and expected vs. counted gap.</span></div></div>
+    <div><div class="phone"><div class="scr"><img src="assets/mobile-suppliers.png" alt="Suppliers and reordering on mobile"></div></div><div class="lbl"><b>Suppliers &amp; auto-reorder</b><span>Suggested orders by supplier, with one-tap purchase orders.</span></div></div>
+  </div>
+  <div class="cards c4 reveal" style="margin-top:36px">
+    <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/></svg></div><h3>Par levels &amp; counts</h3><p>Every online order draws down its recipe, so counts stay current.</p></div>
+    <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></div><h3>Waste log</h3><p>Log what gets thrown out by reason and see the biggest causes.</p></div>
+    <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><h3>7-day forecast</h3><p>Reorder amounts based on upcoming demand, not guesswork.</p></div>
+    <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div><h3>One-tap POs</h3><p>Create a purchase order for each supplier in seconds, then track it to received.</p></div>
+  </div>
+
+  <div class="poblock reveal" id="po" style="margin-top:56px">
+  <div class="shead" style="margin-bottom:0">
+    <div class="pnum"><b>PO</b> Purchase Order System &amp; UI</div>
+    <h2 class="h2" style="font-size:clamp(28px,3.6vw,44px)">From low stock to delivered, in three taps.</h2>
+    <p class="lead">Suggested purchase orders are built from par levels and the 7-day demand forecast. Open one, adjust any line, send it to the supplier, and mark it received to restock inventory automatically.</p>
+  </div>
+  <div class="po">
+    <div><div class="phone"><div class="scr"><img src="assets/mobile-suppliers.png" alt="Suggested purchase orders on mobile"></div></div><p class="cap">Suggested POs by supplier · One tap on <b>Create PO · $1,143.00</b></p></div>
+    <div class="poed">
+      <div class="top"><div><small>Purchase Order</small><h3>PO-2304 · Meat &amp; Poultry Supplier</h3><p>Pho South Bay · 2130 W Redondo Beach Blvd Ste D, Torrance, CA 90504</p></div><img class="logo" src="assets/logo.png" alt="Pho South Bay logo"></div>
+      <div class="flowpills"><span class="fp on">● Prepared</span><span class="farr">→</span><span class="fp next">Send to Supplier</span><span class="farr">→</span><span class="fp">Mark Received</span></div>
+      <div class="pometa"><div><small>Supplier</small><b>Meat &amp; poultry supplier</b></div><div><small>Delivery window</small><b>Next day, early morning</b></div><div><small>Order by</small><b>3 PM for next-day</b></div></div>
+      <table class="potable">
+        <tr><th>Item</th><th>Qty</th><th>Unit $</th><th>Total</th></tr>
+        <tr><td>Beef knuckle &amp; marrow bones<small>Xương bò</small></td><td>50 lb</td><td>$1.65</td><td>$82.50</td></tr>
+        <tr><td>Oxtail<small>Đuôi bò</small></td><td>17.5 lb</td><td>$7.90</td><td>$138.25</td></tr>
+        <tr><td>Beef tendon<small>Gân</small></td><td>2.5 lb</td><td>$4.90</td><td>$12.25</td></tr>
+        <tr><td>Beef tripe<small>Sách</small></td><td>2.5 lb</td><td>$3.90</td><td>$9.75</td></tr>
+        <tr><td>Beef meatballs<small>Bò viên</small></td><td>10 lb</td><td>$5.40</td><td>$54.00</td></tr>
+        <tr><td>Filet mignon<small>Thăn bò</small></td><td>30 lb</td><td>$16.50</td><td>$495.00</td></tr>
+        <tr><td>Beef stew meat<small>Bò kho</small></td><td>2.5 lb</td><td>$7.40</td><td>$18.50</td></tr>
+        <tr><td>Korean-cut short ribs<small>Sườn bò Đại Hàn</small></td><td>7.5 lb</td><td>$11.80</td><td>$88.50</td></tr>
+        <tr><td>White meat chicken<small>Thịt gà</small></td><td>25 lb</td><td>$3.60</td><td>$90.00</td></tr>
+        <tr><td>Pork shoulder (thịt nướng)<small>Thịt heo</small></td><td>5 lb</td><td>$3.90</td><td>$19.50</td></tr>
+        <tr><td>Pork chops (sườn)<small>Sườn heo</small></td><td>10 lb</td><td>$4.40</td><td>$44.00</td></tr>
+        <tr class="more"><td>+ More items on this order</td><td></td><td></td><td></td></tr>
+      </table>
+      <div class="potot"><span>PO total</span><b>$1,143.00</b></div>
+      <p class="ponote"><i></i>When marked received, every line is added back to inventory automatically.</p>
+      <div class="poact"><span>Edit lines</span><span class="pri">Send to Supplier</span><span class="ok">Mark Received</span></div>
+    </div>
+  </div>
+  <div class="posteps">
+    <div class="step"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.8 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><b>Auto-suggested</b><span>Par levels + 7-day forecast, minus stock on hand.</span></div>
+    <div class="step"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></div><b>Review &amp; edit</b><span>Change quantities, swap items, or add lines.</span></div>
+    <div class="step"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></div><b>Send to supplier</b><span>One clean order, ready before the cutoff.</span></div>
+    <div class="step"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div><b>Mark received</b><span>Inventory restocks itself, line by line.</span></div>
+  </div>
+  </div>
+</div></section>
+
+<!-- PILLAR 6 -->
+<section class="sec" id="team"><div class="wrap">
+  <div class="shead reveal">
+    <div class="pnum"><b>6</b> Employee Scheduling, Daily Clock-In / Clock-Out &amp; Secure Tablet POS</div>
+    <h2 class="h2">Your whole team, on one screen.</h2>
+    <p class="lead">Weekly schedules by role, simple daily clock-in and clock-out, tiered permissions, and a secure counter tablet for fast, accurate orders.</p>
+  </div>
+  <div class="ops reveal">
+    <div class="panel">
+      <h3>Weekly employee schedule</h3>
+      <p class="sub">Shifts by role, planned around your busiest hours. Open daily 10:30 AM – 9 PM.</p>
+      <table class="sched">
+        <tr><th class="r">Role</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr>
+        <tr><td class="r">Kitchen</td><td class="am">AM</td><td class="am">AM</td><td class="full">All day</td><td class="am">AM</td><td class="full">All day</td><td class="full">All day</td><td class="full">All day</td></tr>
+        <tr><td class="r">Prep</td><td class="am">AM</td><td class="am">AM</td><td class="am">AM</td><td class="am">AM</td><td class="am">AM</td><td class="am">AM</td><td class="am">AM</td></tr>
+        <tr><td class="r">Front Counter</td><td class="pm">PM</td><td class="pm">PM</td><td class="pm">PM</td><td class="pm">PM</td><td class="full">All day</td><td class="full">All day</td><td class="pm">PM</td></tr>
+        <tr><td class="r">Shift Lead</td><td class="full">All day</td><td class="off">—</td><td class="full">All day</td><td class="full">All day</td><td class="pm">PM</td><td class="full">All day</td><td class="full">All day</td></tr>
+      </table>
+      <div class="legend"><span><i style="background:#fff1e6"></i>Morning</span><span><i style="background:#fdeceb"></i>Evening</span><span><i style="background:#eef5ee"></i>All day</span></div>
+      <div class="cover"><div style="height:45%"></div><div style="height:40%"></div><div style="height:55%"></div><div style="height:60%"></div><div style="height:80%"></div><div style="height:100%"></div><div style="height:85%"></div></div>
+      <div class="coverlbl"><span>Mon</span><span>Coverage matched to busy days</span><span>Sun</span></div>
+    </div>
+    <div>
+      <div class="phone clock"><div class="scr">
+        <div class="clk-top"><span>Pho South Bay</span><span>Time clock</span></div>
+        <div class="clk-time">10:24</div>
+        <div class="clk-date">Daily clock-in · Torrance</div>
+        <div class="who"><div class="av">FC</div><div><b>Front Counter</b><small>● On shift since 10:26 AM</small></div></div>
+        <div class="pin"><i></i><i></i><i></i><i></i></div>
+        <div class="pad"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div style="color:#aeaeb2">↺</div><div>0</div><div style="color:var(--red)">✓</div></div>
+        <div class="cio"><div class="in">Clock In</div><div class="out">Clock Out</div></div>
+        <div class="stats3"><div><b>0:30</b><small>Break today</small></div><div><b>7.5 h</b><small>Hours today</small></div><div><b>37.5 h</b><small>This week</small></div></div>
+      </div></div>
+      <p class="cap">Daily clock-in / clock-out · PIN entry, live shift status, breaks, and weekly hours</p>
+    </div>
+  </div>
+
+  <div class="ops2 reveal">
+    <div><div class="phone" style="max-width:270px;margin:0 auto"><div class="scr"><img src="assets/mobile-team.png" alt="Employee tiers and security on mobile"></div></div><p class="cap">Employee tiers &amp; security</p></div>
+    <div>
+      <div class="cards c2">
+        <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>Four employee tiers</h3><p>Owner, Manager, Shift Lead, and Cashier / Staff, each with the right access to menu, prices, inventory, and POS.</p></div>
+        <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>3-layer security</h3><p>Staff PIN, role permissions, and a Store WiFi lock that keeps the backend inside the restaurant.</p></div>
+        <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.4 5.6a9 9 0 1 1-12.8 0"/><path d="M12 3v9"/></svg></div><h3>Instant access control</h3><p>Switch any team member between Working and Revoked in one tap.</p></div>
+        <div class="card"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div><h3>Secure Tablet POS</h3><p>Optional PIN lock on the counter tablet, with every order tied to the cashier.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:40px">
+    <div class="ipad" style="max-width:900px;margin:0 auto"><div class="scr"><img src="assets/pos-tablet.jpg" alt="Pho South Bay tablet POS"></div></div>
+    <p class="cap">Secure counter Tablet POS · Tap to order · Dine-in, to-go, or pickup · Synced live to kitchen tickets and inventory</p>
+  </div>
+</div></section>
+
+<!-- ROLLOUT -->
+<section class="sec alt" id="rollout"><div class="wrap">
+  <div class="shead reveal">
+    <div class="pnum"><b>✓</b> Rollout Plan &amp; Ownership</div>
+    <h2 class="h2">Live in four weeks.</h2>
+    <p class="lead">A simple, guided launch, with your team comfortable on every tool before go-live.</p>
+  </div>
+  <div class="timeline reveal">
+    <div class="tl"><span class="w">Week 1</span><h3>Website, Menu &amp; Brand Setup</h3><p>Custom website, full menu with photos, branding, and local Torrance SEO.</p></div>
+    <div class="tl"><span class="w">Week 2</span><h3>Dish Stories &amp; Social Calendar</h3><p>Dish journal pages for signature dishes and the 2-month social content lineup.</p></div>
+    <div class="tl"><span class="w">Week 3</span><h3>Operations Setup</h3><p>Inventory, waste, suppliers, scheduling, clock-in, and Tablet POS configured.</p></div>
+    <div class="tl"><span class="w">Week 4</span><h3>Staff Walkthrough &amp; Launch</h3><p>Hands-on training for owners and staff, then the live launch.</p></div>
+  </div>
+  <div class="own reveal">
+    <div class="ownbox"><h3>Yours to Own.</h3><p>Everything we build is handed over to Pho South Bay in full: the website, dish pages, content, menu, and backend. Your brand, your data, your system.</p></div>
+    <div class="contact"><small>TOP Consulting</small><h3>Kevin Tran</h3><p>TOP Consulting</p><a class="tel" href="tel:+13108063391">(310) 806-3391</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Pho South Bay · 2130 W Redondo Beach Blvd Ste D, Torrance, CA 90504 · (310) 817-4111<br>Prepared by TOP Consulting · Kevin Tran · (310) 806-3391</div></footer>
+
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
