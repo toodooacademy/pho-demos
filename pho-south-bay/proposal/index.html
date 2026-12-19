@@ -20,7 +20,7 @@
   .g-contact{margin-top:24px;padding:16px;border-radius:18px;background:var(--soft)}
   .g-contact small{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
   .g-contact b{display:block;font-size:16px}
-  .g-contact a{display:inline-block;margin-top:6px;font-size:22px;font-weight:700;color:var(--red);text-decoration:none;letter-spacing:-.01em}
+  .g-contact .g-phone{display:inline-block;margin-top:6px;font-size:22px;font-weight:700;color:var(--red);text-decoration:none;letter-spacing:-.01em}
   .g-foot{margin-top:18px;font-size:12.5px;color:#86868b}
   .g-pin{display:flex;gap:10px;justify-content:center;margin:22px 0 8px}
   .g-pin input{width:100%;box-sizing:border-box;font:inherit;font-size:24px;letter-spacing:.4em;text-align:center;padding:12px 10px;border-radius:14px;border:1px solid #d2d2d7;outline:none;background:#fff;color:var(--ink)}
@@ -44,7 +44,7 @@
   var defaults={lockedTitle:'This private proposal is no longer active',lockedMessage:'Thank you for taking a look. If you would like to revisit it or talk about next steps, Kevin is happy to help.',contactName:'Kevin · TOP Consulting',contactPhone:'(310) 806-3391'};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  function tel(p){var d=String(p||'').replace(/\D/g,'');return d.length===10?'+1'+d:'+'+d}
+  function _tel(p){var d=String(p||'').replace(/\D/g,'');return d.length===10?'+1'+d:'+'+d}
   function logo(){return '<img class="g-logo" src="assets/logo.png" alt="Pho South Bay logo" onerror="this.style.display=\'none\'">'}
 
   function getAccess(){
@@ -68,7 +68,7 @@
       '<p class="g-eyebrow">Pho South Bay · Private proposal</p>'+
       '<h1>'+esc(a.lockedTitle||defaults.lockedTitle)+'</h1>'+
       '<p>'+esc(a.lockedMessage||defaults.lockedMessage)+'</p>'+
-      '<div class="g-contact"><small>Questions?</small><b>'+esc(a.contactName||defaults.contactName)+'</b><a href="tel:'+tel(phone)+'">'+esc(phone)+'</a></div>'+
+      '<div class="g-contact"><small>Questions?</small><b>'+esc(a.contactName||defaults.contactName)+'</b><span class="g-phone">'+esc(phone)+'</span></div>'+
       '<div class="g-foot">Prepared by TOP Consulting</div></div>';
   }
 
@@ -81,7 +81,7 @@
       '<p>This proposal is shared privately by TOP Consulting.</p>'+
       '<form id="pinform" autocomplete="off"><div class="g-pin"><input id="pinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" aria-label="Access PIN" autofocus></div>'+
       '<button class="g-btn" type="submit">Open proposal</button><div class="g-err" id="pinerr"></div></form>'+
-      '<div class="g-contact"><small>Need help?</small><b>'+esc(a.contactName||defaults.contactName)+'</b><a href="tel:'+tel(a.contactPhone||defaults.contactPhone)+'">'+esc(a.contactPhone||defaults.contactPhone)+'</a></div></div>';
+      '<div class="g-contact"><small>Need help?</small><b>'+esc(a.contactName||defaults.contactName)+'</b><span class="g-phone">'+esc(a.contactPhone||defaults.contactPhone)+'</span></div></div>';
     var f=document.getElementById('pinform');
     f.addEventListener('submit',function(ev){
       ev.preventDefault();

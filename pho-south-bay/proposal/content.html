@@ -191,7 +191,7 @@ a{color:inherit;text-decoration:none}
 .contact small{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .contact h3{margin:6px 0 2px;font-size:24px;letter-spacing:-.02em}
 .contact p{margin:0 0 14px;color:var(--muted)}
-.contact a.tel{font-size:22px;font-weight:700;color:var(--red)}
+.contact .tel{font-size:22px;font-weight:700;color:var(--red)}
 footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;background:#fff}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -433,14 +433,21 @@ section[id],.poblock[id]{scroll-margin-top:76px}
   #website{zoom:.95}
 }
 
+/* static, read-only page */
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+a,button,.brand,.navlinks span,.navcta,.pcard,.btn,.tel{cursor:default!important}
+.pcard:hover{transform:none!important}
+.navlinks span{color:inherit}
+*{-webkit-tap-highlight-color:transparent}
+
 </style>
 </head>
 <body>
 
 <nav class="nav"><div class="wrap">
-  <a class="brand" href="#top"><img src="assets/logo.png" alt="Pho South Bay logo"><span>Pho South Bay</span><span class="by">· Proposal by TOP Consulting</span></a>
-  <div class="navlinks"><a href="#map">Map</a><a href="#website">Website</a><a href="#stories">Dish Stories</a><a href="#social">Social</a><a href="#menu">Menu</a><a href="#inventory">Inventory</a><a href="#po">Purchase Orders</a><a href="#team">Team &amp; POS</a><a href="#rollout">Rollout</a></div>
-  <a class="navcta" href="tel:+13108063391">Talk to Kevin</a>
+  <div class="brand"><img src="assets/logo.png" alt="Pho South Bay logo"><span>Pho South Bay</span><span class="by">· Proposal by TOP Consulting</span></div>
+  <div class="navlinks"><span>Map</span><span>Website</span><span>Dish Stories</span><span>Social</span><span>Menu</span><span>Inventory</span><span>Purchase Orders</span><span>Team &amp; POS</span><span>Rollout</span></div>
+  <span class="navcta">Talk to Kevin</span>
 </div></nav>
 
 <!-- HERO -->
@@ -452,19 +459,12 @@ section[id],.poblock[id]{scroll-margin-top:76px}
   <p class="for">Prepared for Pho South Bay · 2130 W Redondo Beach Blvd Ste D, Torrance, CA 90504 · (310) 817-4111</p>
 
   <div class="pillars">
-    <a class="pcard" href="#website"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div><small>Pillar 1</small><b>Website &amp; Local Presence</b></a>
-    <a class="pcard" href="#stories"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7M8 15h4"/></svg></div><small>Pillar 2</small><b>Branding &amp; Dish Stories</b></a>
-    <a class="pcard" href="#social"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div><small>Pillar 3</small><b>2 Months of Social Content</b></a>
-    <a class="pcard" href="#menu"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><small>Pillar 4</small><b>Rich, Easy-Update Menu</b></a>
-    <a class="pcard" href="#inventory"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/></svg></div><small>Pillar 5</small><b>Inventory, Waste &amp; Reorder</b></a>
-    <a class="pcard" href="#team"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 4a3.5 3.5 0 0 1 0 8M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></div><small>Pillar 6</small><b>Scheduling, Clock-In &amp; POS</b></a>
-  </div>
-
-  <div class="links noprint">
-    <a class="btn primary" href="https://toodooacademy.github.io/pho-demos/pho-south-bay/" target="_blank" rel="noopener">View the Website ↗</a>
-    <a class="btn" href="https://toodooacademy.github.io/pho-demos/admin/journal.html?site=pho-south-bay&amp;dish=pho-dac-biet" target="_blank" rel="noopener">Dish Journal ↗</a>
-    <a class="btn" href="https://toodooacademy.github.io/pho-demos/admin/?site=pho-south-bay" target="_blank" rel="noopener">Owner Backend ↗</a>
-    <a class="btn" href="https://toodooacademy.github.io/pho-demos/admin/pos/?site=pho-south-bay" target="_blank" rel="noopener">Tablet POS ↗</a>
+    <div class="pcard"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div><small>Pillar 1</small><b>Website &amp; Local Presence</b></div>
+    <div class="pcard"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7M8 15h4"/></svg></div><small>Pillar 2</small><b>Branding &amp; Dish Stories</b></div>
+    <div class="pcard"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div><small>Pillar 3</small><b>2 Months of Social Content</b></div>
+    <div class="pcard"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><small>Pillar 4</small><b>Rich, Easy-Update Menu</b></div>
+    <div class="pcard"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/></svg></div><small>Pillar 5</small><b>Inventory, Waste &amp; Reorder</b></div>
+    <div class="pcard"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 4a3.5 3.5 0 0 1 0 8M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></div><small>Pillar 6</small><b>Scheduling, Clock-In &amp; POS</b></div>
   </div>
 
   <div class="heroimg">
@@ -721,18 +721,11 @@ section[id],.poblock[id]{scroll-margin-top:76px}
   </div>
   <div class="own reveal">
     <div class="ownbox"><h3>Yours to Own.</h3><p>Everything we build is handed over to Pho South Bay in full: the website, dish pages, content, menu, and backend. Your brand, your data, your system.</p></div>
-    <div class="contact"><small>TOP Consulting</small><h3>Kevin Tran</h3><p>TOP Consulting</p><a class="tel" href="tel:+13108063391">(310) 806-3391</a></div>
+    <div class="contact"><small>TOP Consulting</small><h3>Kevin Tran</h3><p>TOP Consulting</p><span class="tel">(310) 806-3391</span></div>
   </div>
 </div></section>
 
 <footer><div class="wrap">Pho South Bay · 2130 W Redondo Beach Blvd Ste D, Torrance, CA 90504 · (310) 817-4111<br>Prepared by TOP Consulting · Kevin Tran · (310) 806-3391</div></footer>
 
-<script>
-(function(){
-  if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.08});
-  document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
-})();
-</script>
 </body>
 </html>
