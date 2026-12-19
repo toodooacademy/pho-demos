@@ -172,5 +172,6 @@ VIEWS.settings=function(){var s=S();var ol=(s.order||[]).concat([{label:'',url:'
     function col(p,n){var out=[];for(var i=0;i<n;i++){var l=$('[data-'+p+'l="'+i+'"]').value.trim(),u=$('[data-'+p+'u="'+i+'"]').value.trim();if(u)out.push({label:l||'Link',url:u});}return out;}
     O.settings={name:$('#s-name').value.trim(),phone:ph,tel:dg.length===10?'+1'+dg:(dg?'+'+dg:''),street:$('#s-street').value.trim(),city:$('#s-city').value.trim(),zip:$('#s-zip').value.trim(),order:col('o',ol.length),social:col('s',so.length)};
     O.settings.address=O.settings.street+', '+O.settings.city+', CA '+O.settings.zip;save('Settings saved');$('#side-name').textContent=O.settings.name;VIEWS.settings();};};
+window.PhoAdmin={views:VIEWS,menu:M,orders:function(){A.orders=A.orders||[];return A.orders;},save:save,saveQuiet:function(){try{localStorage.setItem(AKEY,JSON.stringify(A));}catch(e){}},base:BASE,slug:SLUG};
 boot();
 })();

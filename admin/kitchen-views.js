@@ -108,7 +108,13 @@ function vInventory(v){
  v.querySelectorAll('[data-count]').forEach(b=>b.addEventListener('click',()=>countModal(b.dataset.count)));
  v.querySelectorAll('[data-waste]').forEach(b=>b.addEventListener('click',()=>wasteModal(b.dataset.waste)));
 }
-function modal(h){$('#mcard').innerHTML=h;$('#kmodal').classList.add('on')}
+function modal(h){const mc=$('#mcard');mc.innerHTML=h;layoutModal(mc);$('#kmodal').classList.add('on')}
+function layoutModal(mc){const kids=[...mc.children];if(!kids.length)return;const head=document.createElement('div'),body=document.createElement('div'),foot=document.createElement('div');head.className='mh';body.className='mbody';foot.className='mfoot';
+ let i=0;while(i<kids.length&&(kids[i].tagName==='H3'||kids[i].classList.contains('sub'))){head.appendChild(kids[i]);i++}
+ const rest=kids.slice(i);let f=rest.length;while(f>0&&(rest[f-1].classList.contains('mact')||(rest[f-1].tagName==='DIV'&&/^Total/.test(rest[f-1].textContent.trim())&&rest[f-1].querySelectorAll('table,input,select').length===0)))f--;
+ rest.slice(0,f).forEach(n=>body.appendChild(n));rest.slice(f).forEach(n=>foot.appendChild(n));
+ mc.innerHTML='';if(head.children.length)mc.appendChild(head);mc.appendChild(body);if(foot.children.length)mc.appendChild(foot);
+ body.querySelectorAll('table.pol tbody tr').forEach(tr=>{const tds=[...tr.children];tds.forEach((td,j)=>{td.classList.add('pc'+j)});if(tds[0])tds[0].classList.add('pc-item');const last=tds[tds.length-1];if(last&&last.querySelector('[data-rm]'))last.classList.add('pc-rm');const ths=[...tr.closest('table').querySelectorAll('thead th')];tds.forEach((td,j)=>{if(ths[j]&&ths[j].textContent.trim())td.setAttribute('data-lbl',ths[j].textContent.trim())});});}
 function closeModal(){$('#kmodal').classList.remove('on')}
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#kmodal'))return;if(e.target.id==='kmodal'||e.target.closest('[data-close]'))closeModal()});
 function countModal(k){const g=ING[k];modal('<h3>Count '+esc(g.name)+'</h3><div class="sub">System shows '+fmtQ(St.stock(k),g.unit)+'. Enter what is on the shelf; any difference is logged as count variance.</div><label class="fld"><span>Counted ('+g.unit+')</span><input id="cntV" type="number" step="0.1" min="0" value="'+St.r2(Math.max(0,St.stock(k)))+'"></label><div class="mact"><button class="btn ghost" data-close>Cancel</button><button class="btn pri" id="cntOk">Save count</button></div>');

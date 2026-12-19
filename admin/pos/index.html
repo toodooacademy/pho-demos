@@ -158,7 +158,7 @@ document.getElementById('submit').onclick=function(){
  var o=St.addExternalOrder({lines:cart.map(function(l){return {id:l.id,qty:l.qty,price:l.price,mods:(l.label?[l.label]:[]).concat(l.mods)};}),tax:t.tax,tip:t.tip,type:type,pay:pay,staff:who?who.name:'',name:type+' · POS'});
  // mirror into the owner dashboard orders queue
  try{var AK='phoDemo:'+RB.slug+':admin',A=JSON.parse(localStorage.getItem(AK)||'{}')||{};A.orders=A.orders||[];
-  A.orders.unshift({id:'POS-'+o.no,name:(who?who.name:'Counter')+' · POS',type:type,status:o.status==='new'?'new':'preparing',t:Date.now(),src:'pos',total:o.total,lines:cart.map(function(l){return {n:l.n+(l.label?' ('+l.label+')':''),p:l.price,q:l.qty};})});
+  A.orders.unshift({id:'POS-'+o.no,name:(who?who.name:'Counter')+' · POS',type:type,status:o.status==='new'?'new':'preparing',t:Date.now(),src:'pos',total:o.total,lines:cart.map(function(l){var it=((menu()[l.ci]||{items:[]}).items[l.ii])||{};var ph=it.photo||(it.img?'img/d/'+it.img+'-s.webp':'');if(ph==='img/bowl-pho.webp')ph='img/d/pho-shortrib-s.webp';return {n:l.n,vi:it.vi||'',img:ph,mods:(l.label?[l.label]:[]).concat(l.mods||[]),p:l.price,q:l.qty};}),sub:Math.round(t.sub*100)/100,tax:Math.round(t.tax*100)/100,tip:Math.round(t.tip*100)/100,pay:(pay||'Card')+' · Paid',channel:'POS',rich:true});
   localStorage.setItem(AK,JSON.stringify(A));}catch(err){}
  cart=[];renderCart();document.getElementById('cart').classList.remove('open');
  document.getElementById('scard').innerHTML='<div style="text-align:center;padding:10px 0"><div style="font-size:44px">✅</div><h3>Order #'+o.no+' sent to the kitchen</h3><p style="color:#6e6e73">'+e(type)+' · '+e(pay)+' · '+money(o.total)+'</p><button class="btn p" id="nx" style="width:100%">New order</button></div>';
