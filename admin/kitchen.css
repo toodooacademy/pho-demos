@@ -399,5 +399,5 @@
 }
 @media(max-width:640px){#kmodal .pol tbody td[data-lbl]:not(.pc-item):not(.pc-rm)::before{content:attr(data-lbl)} #kmodal .pol tbody tr:not(:has(select)):not(:has(input)){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){#kmodal .pol tbody td select{font-size:13px;padding:0 4px} #kmodal .pol tbody td.pc-rm .link{width:32px;height:40px} #kmodal .pol tbody tr{grid-template-columns:repeat(3,minmax(0,1fr)) 36px} #kmodal .pol tbody tr:has(.pc-rm) td.pc-item{grid-column:1/-2}}
-.kx .selwrap{display:contents}
+.kx .selwrap{display:contents}.kx .selname{display:none}
 @media(max-width:640px){#kmodal .pol .selwrap{display:block;position:relative;width:100%} #kmodal .pol .selwrap select{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:2;margin:0} #kmodal .pol .selname{display:block;min-height:42px;box-sizing:border-box;border-radius:10px;border:1.5px solid #e3e3e6;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.8' stroke-linecap='round'/></svg>") no-repeat right 12px center;padding:9px 32px 9px 12px;font-size:15px;line-height:1.35;color:var(--ink);white-space:normal;overflow-wrap:anywhere}}
